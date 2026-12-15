@@ -901,8 +901,10 @@ export class OdataProvider implements OdataProviderOptions {
       if (params.api?.setPivotResultColumns) {
         //@ts-expect-error
         params.api?.setPivotResultColumns(null)
+                //@ts-expect-error
       } else if (params.columnApi?.setPivotResultColumns) {
         // if ((params as any).columnApi.isPivotMode()) {
+                //@ts-expect-error
         params.columnApi?.setPivotResultColumns([])
         // }
       } else {
@@ -1017,6 +1019,7 @@ export class OdataProvider implements OdataProviderOptions {
               const fn =
                 //@ts-expect-error
                 params.api?.setPivotResultColumns ||
+                //@ts-expect-error
                 params.columnApi?.setPivotResultColumns
               if (fn) {
                 fn(secondaryColDefs)
